@@ -248,7 +248,6 @@ render_page('My Dashboard', function (): void {
     echo '<h2 style="margin-bottom:20px; font-size:1.2rem; font-weight:900;">🏢 Office Records</h2>';
     echo '<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(240px,1fr)); gap:15px;">';
     $oTypes = ['offer_letter'=>'Offer Letter','hike_letter'=>'Hike Letter','experience_letter'=>'Experience Letter'];
-    for($i=1;$i<=6;$i++) $oTypes["payslip_month_$i"] = "Payslip Month $i";
     foreach($oTypes as $t=>$l) {
         if(!empty($docsByType[$t])) {
             foreach($docsByType[$t] as $d) {

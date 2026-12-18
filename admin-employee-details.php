@@ -429,7 +429,6 @@ render_page('Employee Details', function (): void {
     echo '</div>';
 
     echo '<div style="margin-bottom:20px;display:flex;gap:12px;">';
-    echo '<a class="btn secondary" href="payslip-upload.php?employee_id='.urlencode($employeeId).'">📤 Upload Documents</a>';
     echo '<a class="btn secondary" href="admin-payroll-run.php">💰 Payroll Runs</a>';
     echo '</div>';
 
@@ -466,30 +465,7 @@ render_page('Employee Details', function (): void {
     }
     echo '</div>';
 
-    // Payslips
-    echo '<h4 style="font-size:12px;font-weight:700;color:var(--blue-600);text-transform:uppercase;letter-spacing:1px;margin:28px 0 12px;">Payslips (Last 6 Months)</h4>';
     $officeDocNotes = $emp['office_doc_notes'] ?? '—';
-    echo '<div class="doc-tiles">';
-    $hasPayslip = false;
-    for ($i = 1; $i <= 6; $i++) {
-        $type = "payslip_month_$i";
-        if (!empty($docsByType[$type])) {
-            $hasPayslip = true;
-            foreach ($docsByType[$type] as $d) {
-                echo '<div class="doc-tile">';
-                echo '<a href="download-document.php?doc_id='.h($d['id']).'" target="_blank">';
-                echo '<div class="doc-tile-icon">💰</div>';
-                echo '<div class="doc-tile-name">Month '.$i.' Payslip</div>';
-                echo '<div class="doc-tile-date">'.h(substr($d['uploaded_at'],0,10)).'</div>';
-                echo '<div style="margin-top:10px;font-size:11px;font-weight:700;color:var(--blue-600);">Open →</div>';
-                echo '</a></div>';
-            }
-        }
-    }
-    if (!$hasPayslip) {
-        echo '<div style="grid-column:1/-1;padding:32px;text-align:center;color:var(--text-muted);">No payslips uploaded yet.</div>';
-    }
-    echo '</div>';
 
     if ($officeDocNotes !== '—') {
         echo '<div style="margin-top:20px;" class="kv-row">';

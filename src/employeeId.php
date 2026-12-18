@@ -3,9 +3,9 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/db.php';
 
-function employee_id_generate_next(string $prefix = 'YC', int $digits = 4): string
+function employee_id_generate_next(string $prefix = 'ZY', int $digits = 4): string
 {
-    // Example target IDs: YC0001, YC0002 ...
+    // Example target IDs: ZY0001, ZY0002 ...
     $like = $prefix . '%';
     $stmt = db()->prepare('SELECT employee_id FROM employees WHERE employee_id LIKE ? ORDER BY employee_id DESC LIMIT 1');
     $stmt->execute([$like]);

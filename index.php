@@ -344,7 +344,7 @@ render_page('Welcome', function (): void {
     echo '    <div class="animate-fade-up">';
     echo '      <div class="zyra-pill">✦ Zyra HR &amp; Payroll Suite</div>';
     echo '      <h1>Modern Workforce &amp; <span>Payroll Portal</span></h1>';
-    echo '      <p class="zyra-hero-sub">Streamline employee onboarding, secure KYC &amp; bank verification, payroll runs, and instant self-service payslip downloads in one unified workspace.</p>';
+    echo '      <p class="zyra-hero-sub">Streamline employee onboarding, secure KYC &amp; bank verification, payroll runs, and self-service document access in one unified workspace.</p>';
     echo '      <div class="zyra-hero-actions">';
     if ($user) {
         if ($user['role'] === 'EMPLOYEE') {
@@ -361,7 +361,7 @@ render_page('Welcome', function (): void {
     echo '      <div class="zyra-trust-row">';
     echo '        <span><i class="zyra-trust-dot"></i> Role-Based Security</span>';
     echo '        <span><i class="zyra-trust-dot"></i> Encrypted KYC Vault</span>';
-    echo '        <span><i class="zyra-trust-dot"></i> Automated Payslips</span>';
+    echo '        <span><i class="zyra-trust-dot"></i> Streamlined Payroll</span>';
     echo '      </div>';
     echo '    </div>';
 
@@ -374,7 +374,7 @@ render_page('Welcome', function (): void {
     foreach ([
         ['🧑‍💼', 'Employee Profiles', 'Personal, statutory & bank records'],
         ['💰', 'Payroll Engine', 'Monthly salary runs & deductions'],
-        ['📄', 'Instant Payslips', 'View & download PDF payslips'],
+        ['📄', 'Office Records', 'Offer, hike &amp; experience letters'],
         ['🔒', 'Document Vault', 'PAN, Aadhaar, UAN & offer letters'],
     ] as [$ico, $t, $d]) {
         echo '        <div class="zyra-mini-tile">';
@@ -422,7 +422,7 @@ render_page('Welcome', function (): void {
         ['🏦', 'Bank & KYC Management', 'Securely store government IDs, PAN, bank account, IFSC, and PF/UAN/ESIC numbers.'],
         ['📋', 'Employee Records', 'Maintain complete, searchable employee records with statutory and employment history.'],
         ['📁', 'Document Vault', 'Upload, verify, and download KYC, educational, and office documents anytime.'],
-        ['💰', 'Payroll & Payslips', 'Run monthly payroll and generate clean, print-ready employee payslips in seconds.'],
+        ['💰', 'Payroll Management', 'Run monthly payroll with prorated salary, statutory deductions, and attendance tracking.'],
         ['👥', 'Role-Based Access', 'Strict access control so MD, HR, and Employees see only what they are authorized to view.'],
     ] as $i => [$icon, $title, $desc]) {
         echo '<div class="feature-card animate-fade-up" style="animation-delay:' . ($i * 0.05) . 's;">';
@@ -444,7 +444,7 @@ render_page('Welcome', function (): void {
     echo '    <div>';
     echo '      <span class="zyra-role-badge">Self-Service</span>';
     echo '      <h3 style="margin:0 0 10px;font-size:1.35rem;font-weight:800;">👤 Employee Portal</h3>';
-    echo '      <p style="margin:0 0 24px;color:var(--text-light);font-size:0.95rem;">View your personal profile, update payment details, access KYC documents, and download monthly payslips.</p>';
+    echo '      <p style="margin:0 0 24px;color:var(--text-light);font-size:0.95rem;">View your personal profile, update payment details, and access your KYC &amp; office documents.</p>';
     echo '    </div>';
     echo '    <a class="btn" href="login-employee.php" style="width:100%;justify-content:center;padding:12px 20px;">Employee Login →</a>';
     echo '  </div>';

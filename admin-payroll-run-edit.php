@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/bootstrap.php';
 require_once __DIR__ . '/src/payroll.php';
-require_once __DIR__ . '/src/payslip_docx.php';
 
 render_page('Payroll Run — Salary & Attendance', function (): void {
     $user      = rbac_require_roles(['MD', 'HR']);
@@ -172,11 +171,7 @@ render_page('Payroll Run — Salary & Attendance', function (): void {
 
             $pdo->commit();
 
-            $docxOk = 0;
-            foreach ($generatedIds as $pid) {
-                try { payslip_generate_docx((int)$pid); $docxOk++; } catch (Throwable $e) { /* per-emp ok */ }
-            }
-            $success = '✅ Payroll finalized! ' . count($generatedIds) . ' payslip(s) generated. DOCX files: ' . $docxOk . '.';
+            $success = '✅ Payroll finalized for ' . count($generatedIds) . ' employee(s).';
             $runStatus = 'FINALIZED';
         } catch (Throwable $e) {
             if ($pdo->inTransaction()) $pdo->rollBack();

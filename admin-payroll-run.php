@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/bootstrap.php';
 require_once __DIR__ . '/src/payroll.php';
-require_once __DIR__ . '/src/payslip_docx.php';
 
 render_page('Payroll Run', function (): void {
     $user         = rbac_require_roles(['MD', 'HR']);
@@ -96,8 +95,7 @@ render_page('Payroll Run', function (): void {
     echo '<li><strong>Create Run</strong> — define the pay period (start & end dates)</li>';
     echo '<li><strong>Enter Salary & Attendance</strong> — set days worked, LOP, allowances</li>';
     echo '<li><strong>System Calculates</strong> — prorated salary, PF, ESI, PT, TDS, loans</li>';
-    echo '<li><strong>Generate Payslips</strong> — DOCX payslips created automatically</li>';
-    echo '<li><strong>Employees Download</strong> — payslips appear on employee dashboards</li>';
+    echo '<li><strong>Finalize Run</strong> — payroll summary is saved for the period</li>';
     echo '</ol>';
     echo '</div>';
 

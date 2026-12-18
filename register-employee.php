@@ -149,16 +149,6 @@ render_page('Employee Registration', function (): void {
                 }
             }
 
-            // D) Individual Payslips (6 months)
-            for ($i = 1; $i <= 6; $i++) {
-                $input = "payslip_m$i";
-                if (isset($_FILES[$input]) && $_FILES[$input]['error'] === UPLOAD_ERR_OK) {
-                    $path = upload_document($_FILES[$input], $employeeId, "payslip_month_$i", $fullName);
-                    $pdo->prepare('INSERT INTO employee_documents(employee_id, doc_type, file_path) VALUES (?, ?, ?)')
-                        ->execute([$employeeId, "payslip_month_$i", $path]);
-                }
-            }
-
             $pdo->commit();
             $success = "Employee $fullName registered successfully with ID: $employeeId";
         } catch (Throwable $e) {
@@ -309,13 +299,6 @@ render_page('Employee Registration', function (): void {
     echo '<div class="grid-2">';
     echo '<div><label>Offer Letter Upload</label><input type="file" name="offer_letter_file"/></div>';
     echo '<div><label>Hike Letter Upload</label><input type="file" name="hike_letter_file"/></div>';
-    echo '</div>';
-
-    echo '<h4 style="margin-top:20px;color:var(--blue-500);font-size:12px;">Payslip History (Last 6 Months)</h4>';
-    echo '<div class="grid-3" style="gap:12px;">';
-    for ($i = 1; $i <= 6; $i++) {
-        echo '<div><label>Month ' . $i . ' Payslip</label><input type="file" name="payslip_m' . $i . '"/></div>';
-    }
     echo '</div>';
 
     echo '<div class="grid-2" style="margin-top:12px;">';

@@ -1130,7 +1130,7 @@ function render_footer(): void
     // Brand column
     echo '<div>';
     echo '<div class="footer-brand"><img src="logo.png?v=2" style="height:60px; width:auto;" alt="Zyra"/></div>';
-    echo '<p class="footer-desc">A secure, modern HR platform for employee onboarding, payroll management, and self-service payslip access.</p>';
+    echo '<p class="footer-desc">A secure, modern HR platform for employee onboarding, payroll management, and employee self-service.</p>';
     echo '</div>';
 
     // Quick links
