@@ -13,6 +13,7 @@ function render_header(string $title): void
     echo '<meta name="viewport" content="width=device-width, initial-scale=1"/>';
     echo '<meta name="description" content="Secure Employee Self-Service Portal — Onboarding, Payroll & Document Management"/>';
     echo "<title>{$safeTitle} | Zyra</title>";
+    echo '<link rel="icon" type="image/png" href="' . $basePath . '/favicon.png"/>';
     echo '<link rel="preconnect" href="https://fonts.googleapis.com">';
     echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>';
     echo '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">';
